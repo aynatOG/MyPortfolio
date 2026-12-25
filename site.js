@@ -3,11 +3,13 @@ const SITE = {
   name: "Tanya Thomas",
   role: "Researcher | Writer | Podcast Producer",
   bio: "Here's a quick summary of research reports I've contributed to, multimedia communication products I've produced, and some long-form reportage from my journalism career. My favourite subjects include clean energy, public policy, and economic inclusion.",
-  intro: "Select a section to see the work.",
+  intro: "Click on a section to see the work",
+  repo: "aynatog/MyPortfolio",   // used to show the "Last updated" date automatically
   links: [
-    {label: "LinkedIn", url: "https://www.linkedin.com/in/tanya-thomas-62773192/"},
-    {label: "Twitter", url: "https://twitter.com/tanyakondody"}
-  ]
+    {label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/tanya-thomas-62773192/"},
+    {label: "X", icon: "x", url: "https://x.com/tanyakondody"}
+  ],
+  tag: {label: "Journalist in Residence", url: "https://www.chicagobooth.edu/research/stigler/education/journalists-in-residence-program/jir-testimonials"}
 };
 const SECTIONS = [
   {id: "research", title: "Research", blurb: "Reports, whitepapers and expert interviews on energy finance, women’s advancement in banking and inflation in developing economies."},
@@ -29,23 +31,27 @@ function span(items){
 }
 const here = SECTIONS.find(s => s.id === page);
 
-function masthead(){
-  const link = (href, label, on) => `<a href="${href}"${on ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
-  return `<header class="mast"><a class="brand" href="index.html">${esc(SITE.name)}</a>
-    <nav aria-label="Main">${link("index.html", "Overview", !here)}${SECTIONS.map(s => link(s.id + ".html", s.title, s.id === page)).join("")}</nav></header>`;
+/* Logos: Bootstrap Icons (MIT licence), drawn in your theme colour. */
+const ICONS = {
+  linkedin: '<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>',
+  x: '<path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>'
+};
+function icon(name){
+  return `<svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 }
 function sidebar(){
   return `<aside class="side"><img class="avatar" src="images/profile.jpg" alt="${esc(SITE.name)}">
     <div class="txt"><p class="name">${esc(SITE.name)}</p><p class="role">${esc(SITE.role)}</p><p class="bio">${esc(SITE.bio)}</p>
-    <ul class="links">${SITE.links.map(l => `<li><a href="${esc(l.url)}">${esc(l.label)}</a></li>`).join("")}</ul></div></aside>`;
+    <ul class="links">${SITE.links.map(l => `<li><a href="${esc(l.url)}" aria-label="${esc(l.label)}" title="${esc(l.label)}">${icon(l.icon)}</a></li>`).join("")}</ul>
+    <a class="tag" href="${esc(SITE.tag.url)}" target="_blank" rel="noopener">${esc(SITE.tag.label)}</a></div></aside>`;
 }
-function tile(s, i){
+function tile(s){
   const items = inSection(s.id), sp = span(items);
-  return `<a class="tile" href="${s.id}.html"><span class="num">0${i + 1}</span><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
-    <p class="meta">${items.length} ${items.length === 1 ? "piece" : "pieces"}${sp ? " · " + sp : ""}</p><span class="go">View ${esc(s.title.toLowerCase())} →</span></a>`;
+  return `<a class="tile" href="${s.id}.html"><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
+    <p class="meta">${items.length} ${items.length === 1 ? "piece" : "pieces"}${sp ? " · " + sp : ""}</p></a>`;
 }
 function home(){
-  return `<p class="kicker">Portfolio</p><h1>Research, journalism and multimedia</h1><p class="lede">${esc(SITE.intro)}</p>
+  return `<h1 class="home-title">Portfolio</h1><p class="lede">${esc(SITE.intro)}</p>
     <div class="tiles">${SECTIONS.map(tile).join("")}</div>`;
 }
 function section(){
@@ -56,9 +62,20 @@ function section(){
     <nav class="pager" aria-label="Sections"><a href="index.html">← Overview</a><a href="${next.id}.html">${esc(next.title)} →</a></nav>`;
 }
 
-app.innerHTML = `<a class="skip" href="#main">Skip to content</a>${masthead()}
+app.innerHTML = `<a class="skip" href="#main">Skip to content</a>
   <div class="page">${sidebar()}<main id="main">${here ? section() : home()}</main></div>
-  <footer class="foot">© ${esc(SITE.name)}</footer>`;
+  <footer class="foot"><p>© ${esc(SITE.name)} · Design inspired by <a href="https://academicpages.github.io/">AcademicPages</a> and <a href="https://mmistakes.github.io/minimal-mistakes/">Minimal Mistakes</a></p><p id="updated"></p></footer>`;
+
+/* "Last updated" - taken from your latest change on GitHub, so it updates by itself */
+function stamp(d){
+  const el = document.getElementById("updated");
+  if (el && !isNaN(d)) el.textContent = "Last updated: " + d.toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
+}
+stamp(new Date(document.lastModified));
+if (SITE.repo) fetch("https://api.github.com/repos/" + SITE.repo + "/commits?per_page=1")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(c => stamp(new Date(c[0].commit.committer.date)))
+  .catch(() => {});
 
 function card(p){
   const a = document.createElement("a");
