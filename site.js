@@ -9,7 +9,7 @@ const SITE = {
     {label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/tanya-thomas-62773192/"},
     {label: "X", icon: "x", url: "https://x.com/tanyakondody"}
   ],
-  tag: {label: "Journalist in Residence", url: "https://www.chicagobooth.edu/research/stigler/education/journalists-in-residence-program/jir-testimonials"}
+  tag: {label: "UChicago - Journalist in Residence", url: "https://www.chicagobooth.edu/research/stigler/education/journalists-in-residence-program/jir-testimonials"}
 };
 const SECTIONS = [
   {id: "research", title: "Research", blurb: "Reports, whitepapers and expert interviews on energy finance, women’s advancement in banking and inflation in developing economies."},
@@ -34,10 +34,13 @@ const here = SECTIONS.find(s => s.id === page);
 /* Logos: Bootstrap Icons (MIT licence), drawn in your theme colour. */
 const ICONS = {
   linkedin: '<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>',
+  research: '<path d="M10 13.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-6a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zm-2.5.5a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5zm-3 0a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5z"/>  <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/>',
+  journalism: '<path d="M0 2.5A1.5 1.5 0 0 1 1.5 1h11A1.5 1.5 0 0 1 14 2.5v10.528c0 .3-.05.654-.238.972h.738a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 1 1 0v9a1.5 1.5 0 0 1-1.5 1.5H1.497A1.497 1.497 0 0 1 0 13.5zM12 14c.37 0 .654-.211.853-.441.092-.106.147-.279.147-.531V2.5a.5.5 0 0 0-.5-.5h-11a.5.5 0 0 0-.5.5v11c0 .278.223.5.497.5z"/>  <path d="M2 3h10v2H2zm0 3h4v3H2zm0 4h4v1H2zm0 2h4v1H2zm5-6h2v1H7zm3 0h2v1h-2zM7 8h2v1H7zm3 0h2v1h-2zm-3 2h2v1H7zm3 0h2v1h-2zm-3 2h2v1H7zm3 0h2v1h-2z"/>',
+  multimedia: '<path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"/>  <path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0zM8 0a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V3a3 3 0 0 0-3-3"/>',
   x: '<path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>'
 };
-function icon(name){
-  return `<svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+function icon(name, size = 18){
+  return `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="currentColor" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 }
 function sidebar(){
   return `<aside class="side"><img class="avatar" src="images/profile.jpg" alt="${esc(SITE.name)}">
@@ -47,11 +50,12 @@ function sidebar(){
 }
 function tile(s){
   const items = inSection(s.id), sp = span(items);
-  return `<a class="tile" href="${s.id}.html"><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
-    <p class="meta">${items.length} ${items.length === 1 ? "piece" : "pieces"}${sp ? " · " + sp : ""}</p></a>`;
+  return `<a class="tile" href="${s.id}.html"><span class="ico">${icon(s.id, 26)}</span>
+    <span class="tbody"><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
+    <p class="meta">${items.length} ${items.length === 1 ? "piece" : "pieces"}${sp ? " · " + sp : ""}</p></span></a>`;
 }
 function home(){
-  return `<h1 class="home-title">Portfolio</h1><p class="lede">${esc(SITE.intro)}</p>
+  return `<h1 class="home-title">My Portfolio</h1><p class="lede">${esc(SITE.intro)}</p>
     <div class="tiles">${SECTIONS.map(tile).join("")}</div>`;
 }
 function section(){
@@ -59,7 +63,7 @@ function section(){
   return `<p class="crumbs"><a href="index.html">Overview</a> / ${esc(here.title)}</p><h1>${esc(here.title)}</h1>
     <p class="lede">${esc(here.blurb)}</p><p class="count">${items.length} ${items.length === 1 ? "piece" : "pieces"}</p>
     <div class="cols" id="cols"></div>
-    <nav class="pager" aria-label="Sections"><a href="index.html">← Overview</a><a href="${next.id}.html">${esc(next.title)} →</a></nav>`;
+    <nav class="pager" aria-label="Next section"><a href="${next.id}.html">${esc(next.title)} →</a></nav>`;
 }
 
 app.innerHTML = `<a class="skip" href="#main">Skip to content</a>
