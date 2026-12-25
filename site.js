@@ -7,7 +7,8 @@ const SITE = {
   repo: "aynatog/MyPortfolio",   // used to show the "Last updated" date automatically
   links: [
     {label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/tanya-thomas-62773192/"},
-    {label: "X", icon: "x", url: "https://x.com/tanyakondody"}
+    {label: "X", icon: "x", url: "https://x.com/tanyakondody"},
+    {label: "Email", icon: "email", url: "mailto:223vvm98c@mozmail.com"}
   ],
   tag: {label: "UChicago - Journalist in Residence", url: "https://www.chicagobooth.edu/research/stigler/education/journalists-in-residence-program/jir-testimonials"}
 };
@@ -37,6 +38,7 @@ const ICONS = {
   research: '<path d="M10 13.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-6a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zm-2.5.5a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5zm-3 0a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5z"/>  <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/>',
   journalism: '<path d="M0 2.5A1.5 1.5 0 0 1 1.5 1h11A1.5 1.5 0 0 1 14 2.5v10.528c0 .3-.05.654-.238.972h.738a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 1 1 0v9a1.5 1.5 0 0 1-1.5 1.5H1.497A1.497 1.497 0 0 1 0 13.5zM12 14c.37 0 .654-.211.853-.441.092-.106.147-.279.147-.531V2.5a.5.5 0 0 0-.5-.5h-11a.5.5 0 0 0-.5.5v11c0 .278.223.5.497.5z"/>  <path d="M2 3h10v2H2zm0 3h4v3H2zm0 4h4v1H2zm0 2h4v1H2zm5-6h2v1H7zm3 0h2v1h-2zM7 8h2v1H7zm3 0h2v1h-2zm-3 2h2v1H7zm3 0h2v1h-2zm-3 2h2v1H7zm3 0h2v1h-2z"/>',
   multimedia: '<path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"/>  <path d="M10 8a2 2 0 1 1-4 0V3a2 2 0 1 1 4 0zM8 0a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V3a3 3 0 0 0-3-3"/>',
+  email: '<path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>',
   x: '<path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>'
 };
 function icon(name, size = 18){
@@ -50,7 +52,7 @@ function sidebar(){
 }
 function tile(s){
   const items = inSection(s.id), sp = span(items);
-  return `<a class="tile" href="${s.id}.html"><span class="ico">${icon(s.id, 26)}</span>
+  return `<a class="tile" href="${s.id}.html"><span class="ico" data-icon="${s.id}">${icon(s.id, 26)}</span>
     <span class="tbody"><h2>${esc(s.title)}</h2><p>${esc(s.blurb)}</p>
     <p class="meta">${items.length} ${items.length === 1 ? "piece" : "pieces"}${sp ? " · " + sp : ""}</p></span></a>`;
 }
@@ -68,7 +70,15 @@ function section(){
 
 app.innerHTML = `<a class="skip" href="#main">Skip to content</a>
   <div class="page">${sidebar()}<main id="main">${here ? section() : home()}</main></div>
-  <footer class="foot"><p>© ${esc(SITE.name)} · Design inspired by <a href="https://academicpages.github.io/">AcademicPages</a> and <a href="https://mmistakes.github.io/minimal-mistakes/">Minimal Mistakes</a></p><p id="updated"></p></footer>`;
+  <footer class="foot"><p>© ${esc(SITE.name)} · Design inspired by <a href="https://academicpages.github.io/">AcademicPages</a> and <a href="https://mmistakes.github.io/minimal-mistakes/">Minimal Mistakes</a></p><p id="updated"></p>
+    <p class="credit" id="credit" hidden>Section icons by <a href="https://www.magnific.com/author/nawicon/icons">nawicon</a>, <a href="https://www.flaticon.com/authors/magnific">Magnific</a> and <a href="https://www.flaticon.com/authors/uniconlabs">Uniconlabs</a> from <a href="https://www.flaticon.com/">Flaticon</a></p></footer>`;
+
+/* Section icons: if you add images/icon-research.png, icon-journalism.png or icon-multimedia.png they replace the built-in line icons */
+document.querySelectorAll(".ico[data-icon]").forEach(el => {
+  const img = new Image(); img.alt = "";
+  img.onload = () => { el.replaceChildren(img); el.classList.add("pic"); document.getElementById("credit").hidden = false; };
+  img.src = "images/icon-" + el.dataset.icon + ".png";
+});
 
 /* "Last updated" - taken from your latest change on GitHub, so it updates by itself */
 function stamp(d){
